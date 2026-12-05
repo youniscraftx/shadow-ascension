@@ -10,6 +10,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -39,19 +40,30 @@ public final class HunterEvents {
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         LivingEntity target = event.getEntity();
         if (target == player) return;
-        if (event.getSource().getDirectEntity() == player) {
-            if (player.getMainHandItem().is(ModItems.NIGHT_FANG.get())) {
-                target.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1));
-            } else if (player.getMainHandItem().is(ModItems.MONARCH_BLADE.get())) {
-                target.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1));
-                player.heal(1.0F);
-            }
-        }
+        if (event.getSource().getDirectEntity() == player) weaponEffect(player, target);
         if (player.getRandom().nextFloat() >= Hunters.get(player).sense() * 0.005F) return;
 
         event.setAmount(event.getAmount() * 1.5F);
         player.serverLevel().sendParticles(ParticleTypes.ENCHANTED_HIT,
                 target.getX(), target.getY(0.6), target.getZ(), 20, 0.3, 0.3, 0.3, 0.2);
+    }
+
+    private static void weaponEffect(ServerPlayer player, LivingEntity target) {
+        ItemStack weapon = player.getMainHandItem();
+        if (weapon.is(ModItems.NIGHT_FANG.get())) {
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1));
+        } else if (weapon.is(ModItems.MONARCH_BLADE.get())) {
+            target.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1));
+            player.heal(1.0F);
+        } else if (weapon.is(ModItems.MOONLIT_KATANA.get())) {
+            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 1));
+        } else if (weapon.is(ModItems.FROST_EDGE.get())) {
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 3));
+        } else if (weapon.is(ModItems.EMBER_GREATSWORD.get())) {
+            target.igniteForSeconds(5);
+        } else if (weapon.is(ModItems.TITAN_HAMMER.get())) {
+            target.knockback(1.5, player.getX() - target.getX(), player.getZ() - target.getZ());
+        }
     }
 
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {

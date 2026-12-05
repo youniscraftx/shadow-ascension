@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  C",
+    " I ",
+    "S  "
+  ],
+  "key": {
+    "C": {
+      "item": "shadowascension:mana_crystal"
+    },
+    "I": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "shadowascension:moonlit_katana",
+    "count": 1
+  }
+}

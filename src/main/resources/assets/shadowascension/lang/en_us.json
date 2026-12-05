@@ -38,5 +38,18 @@
   "popup.shadowascension.arise": "[ ARISE ]",
   "popup.shadowascension.arise.text": "Shadows raised: %s",
   "popup.shadowascension.rank": "[ RANK UP ]",
-  "popup.shadowascension.quest": "[ QUEST COMPLETE ]"
+  "popup.shadowascension.quest": "[ QUEST COMPLETE ]",
+  "itemGroup.shadowascension": "Shadow Ascension",
+  "item.shadowascension.moonlit_katana": "Moonlit Katana",
+  "item.shadowascension.frost_edge": "Frost Edge",
+  "item.shadowascension.ember_greatsword": "Ember Greatsword",
+  "item.shadowascension.titan_hammer": "Titan Hammer",
+  "screen.shadowascension.shop": "[ SYSTEM SHOP ]",
+  "screen.shadowascension.shop_button": "Shop",
+  "screen.shadowascension.buy": "Buy",
+  "screen.shadowascension.back": "Back",
+  "screen.shadowascension.crystals": "Crystals: %s",
+  "screen.shadowascension.price": "%s crystals",
+  "screen.shadowascension.needs_level": "Needs level %s",
+  "message.shadowascension.no_crystals": "Not enough mana crystals"
 }

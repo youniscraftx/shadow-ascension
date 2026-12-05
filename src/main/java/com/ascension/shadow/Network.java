@@ -28,6 +28,9 @@ public final class Network {
             Skill[] skills = Skill.values();
             if (payload.skill() >= 0 && payload.skill() < skills.length) Skills.use(player, skills[payload.skill()]);
         });
+        registrar.playToServer(BuyPayload.TYPE, BuyPayload.CODEC, (payload, context) -> {
+            if (context.player() instanceof ServerPlayer player) Shop.buy(player, payload.offer());
+        });
         registrar.playToServer(SpendPayload.TYPE, SpendPayload.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             Stat[] stats = Stat.values();
@@ -106,6 +109,18 @@ public final class Network {
                 ComponentSerialization.STREAM_CODEC, PopupPayload::title,
                 ComponentSerialization.STREAM_CODEC, PopupPayload::text,
                 PopupPayload::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record BuyPayload(int offer) implements CustomPacketPayload {
+        public static final Type<BuyPayload> TYPE = new Type<>(id("buy"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, BuyPayload> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, BuyPayload::offer,
+                BuyPayload::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {

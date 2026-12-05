@@ -37,6 +37,10 @@ public class StatusScreen extends Screen {
                     .bounds(left + WIDTH - 36, top + 82 + i * ROW, 20, 18)
                     .build());
         }
+        addRenderableWidget(Button.builder(Component.translatable("screen.shadowascension.shop_button"),
+                        button -> minecraft.setScreen(new ShopScreen()))
+                .bounds(left + WIDTH - 60, top + 30, 46, 16)
+                .build());
         updateButtons();
     }
 

@@ -36,7 +36,7 @@ public class ShadowAscension {
         ModItems.ITEMS.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         modBus.addListener(ModEntities::attributes);
-        modBus.addListener(ModItems::addToTab);
+        ModTabs.TABS.register(modBus);
         NeoForge.EVENT_BUS.addListener(Skills::tick);
         NeoForge.EVENT_BUS.addListener(Monsters::onJoin);
         ATTACHMENTS.register(modBus);

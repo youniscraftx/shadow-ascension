@@ -1,13 +1,11 @@
 package com.ascension.shadow;
 
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -25,18 +23,19 @@ public final class ModItems {
                     .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
                     .attributes(SwordItem.createAttributes(Tiers.NETHERITE, 8, -2.2F))));
 
+    public static final DeferredItem<SwordItem> MOONLIT_KATANA =
+            ITEMS.register("moonlit_katana", () -> sword(Tiers.DIAMOND, 3, -1.4F, Rarity.RARE));
+    public static final DeferredItem<SwordItem> FROST_EDGE =
+            ITEMS.register("frost_edge", () -> sword(Tiers.DIAMOND, 4, -2.2F, Rarity.RARE));
+    public static final DeferredItem<SwordItem> EMBER_GREATSWORD =
+            ITEMS.register("ember_greatsword", () -> sword(Tiers.NETHERITE, 7, -2.8F, Rarity.EPIC));
+    public static final DeferredItem<SwordItem> TITAN_HAMMER =
+            ITEMS.register("titan_hammer", () -> sword(Tiers.NETHERITE, 11, -3.3F, Rarity.EPIC));
+
     private ModItems() {}
 
     private static SwordItem sword(Tier tier, int damage, float speed, Rarity rarity) {
         return new SwordItem(tier, new Item.Properties().rarity(rarity)
                 .attributes(SwordItem.createAttributes(tier, damage, speed)));
-    }
-
-    public static void addToTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() != CreativeModeTabs.COMBAT) return;
-        event.accept(MANA_CRYSTAL.get());
-        event.accept(HUNTER_DAGGER.get());
-        event.accept(NIGHT_FANG.get());
-        event.accept(MONARCH_BLADE.get());
     }
 }

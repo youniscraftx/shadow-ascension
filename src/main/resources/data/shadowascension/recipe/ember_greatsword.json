@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CBC",
+    "CBC",
+    " N "
+  ],
+  "key": {
+    "C": {
+      "item": "shadowascension:mana_crystal"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    }
+  },
+  "result": {
+    "id": "shadowascension:ember_greatsword",
+    "count": 1
+  }
+}
