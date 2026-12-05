@@ -60,8 +60,8 @@ public final class Monsters {
         if (kills >= QUEST_GOAL) {
             kills = 0;
             int reward = 50 + Hunters.get(player).level() * 10;
-            player.sendSystemMessage(Component.translatable("message.shadowascension.quest_done", reward)
-                    .withStyle(ChatFormatting.AQUA));
+            Hunters.popup(player, Component.translatable("popup.shadowascension.quest"),
+                    Component.translatable("message.shadowascension.quest_done", reward));
             victim.spawnAtLocation(ModItems.MANA_CRYSTAL.get());
             victim.spawnAtLocation(ModItems.MANA_CRYSTAL.get());
             Hunters.addXp(player, reward);

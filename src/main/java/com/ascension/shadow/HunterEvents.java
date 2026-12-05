@@ -7,7 +7,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Enemy;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -17,14 +19,19 @@ public final class HunterEvents {
     private HunterEvents() {}
 
     public static void onDeath(LivingDeathEvent event) {
-        if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         LivingEntity victim = event.getEntity();
-        if (victim == player) return;
+        if (victim instanceof ShadowSoldier) return;
+
+        // Kills made by your shadows count as yours.
+        Entity killer = event.getSource().getEntity();
+        if (killer instanceof ShadowSoldier soldier) killer = soldier.owner();
+        if (!(killer instanceof ServerPlayer player) || victim == player) return;
 
         float base = Math.max(1.0F, victim.getMaxHealth() / 2.0F);
         float bonus = 1.0F + Hunters.get(player).intelligence() * 0.02F;
         Hunters.addXp(player, Math.round(base * bonus));
         Monsters.onKill(player, victim);
+        if (victim instanceof Enemy) Arise.remember(player, victim);
     }
 
     /** Sense gives a 0.5% chance per point to deal 1.5x damage. */

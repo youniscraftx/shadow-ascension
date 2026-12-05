@@ -1,5 +1,6 @@
 package com.ascension.shadow;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -20,7 +21,9 @@ public final class ModItems {
     public static final DeferredItem<SwordItem> NIGHT_FANG =
             ITEMS.register("night_fang", () -> sword(Tiers.DIAMOND, 4, -1.8F, Rarity.RARE));
     public static final DeferredItem<SwordItem> MONARCH_BLADE =
-            ITEMS.register("monarch_blade", () -> sword(Tiers.NETHERITE, 8, -2.2F, Rarity.EPIC));
+            ITEMS.register("monarch_blade", () -> new SwordItem(Tiers.NETHERITE, new Item.Properties().rarity(Rarity.EPIC)
+                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+                    .attributes(SwordItem.createAttributes(Tiers.NETHERITE, 8, -2.2F))));
 
     private ModItems() {}
 

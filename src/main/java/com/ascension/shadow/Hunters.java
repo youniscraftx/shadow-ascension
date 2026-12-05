@@ -3,8 +3,6 @@ package com.ascension.shadow;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -31,6 +29,10 @@ public final class Hunters {
 
     public static void sync(ServerPlayer player) {
         PacketDistributor.sendToPlayer(player, new Network.SyncPayload(get(player)));
+    }
+
+    public static void popup(ServerPlayer player, Component title, Component text) {
+        PacketDistributor.sendToPlayer(player, new Network.PopupPayload(title, text));
     }
 
     public static void addXp(ServerPlayer player, int amount) {
@@ -68,17 +70,16 @@ public final class Hunters {
 
     private static void celebrate(ServerPlayer p, int oldLevel, int newLevel) {
         p.setHealth(p.getMaxHealth());
-        p.connection.send(new ClientboundSetSubtitleTextPacket(
-                Component.translatable("message.shadowascension.level", newLevel)));
-        p.connection.send(new ClientboundSetTitleTextPacket(
-                Component.translatable("message.shadowascension.level_up")));
+        popup(p, Component.translatable("message.shadowascension.level_up"),
+                Component.translatable("message.shadowascension.level", newLevel));
+        Effects.ring(p.serverLevel(), p.position(), 1.5);
         p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(),
                 SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1.0F, 0.8F);
         p.serverLevel().sendParticles(ParticleTypes.SOUL_FIRE_FLAME,
                 p.getX(), p.getY() + 1.0, p.getZ(), 80, 0.5, 0.9, 0.5, 0.05);
         if (!Progression.rank(oldLevel).equals(Progression.rank(newLevel))) {
-            p.sendSystemMessage(Component.translatable("message.shadowascension.rank_up",
-                    Progression.rank(newLevel)));
+            popup(p, Component.translatable("popup.shadowascension.rank"),
+                    Component.translatable("message.shadowascension.rank_up", Progression.rank(newLevel)));
         }
     }
 }

@@ -32,6 +32,7 @@ public final class Skills {
             return;
         }
         if (now < state.readyAt[skill.ordinal()]) return;
+        if (skill == Skill.ARISE && !Arise.ready(player)) return;
         if (state.mana < skill.mana) {
             say(player, Component.translatable("message.shadowascension.no_mana"));
             return;
@@ -42,6 +43,7 @@ public final class Skills {
             case DASH -> dash(player);
             case SLASH -> slash(player);
             case BURST -> burst(player);
+            case ARISE -> Arise.raise(player);
         }
         sync(player);
     }
@@ -56,6 +58,7 @@ public final class Skills {
         player.setDeltaMovement(flat.x, 0.25, flat.z);
         player.hurtMarked = true;
         effects(player, 30);
+        player.getData(ShadowAscension.COMBAT).trailUntil = player.serverLevel().getGameTime() + 10;
         sound(player, SoundEvents.ENDERMAN_TELEPORT, 1.4F);
     }
 
@@ -71,6 +74,7 @@ public final class Skills {
             Vec3 at = player.getEyePosition().add(look.scale(i));
             level.sendParticles(ParticleTypes.SWEEP_ATTACK, at.x, at.y - 0.3, at.z, 2, 0.4, 0.1, 0.4, 0);
         }
+        Effects.arc(level, player.getEyePosition(), look);
         sound(player, SoundEvents.PLAYER_ATTACK_SWEEP, 0.6F);
     }
 
@@ -82,7 +86,10 @@ public final class Skills {
             target.knockback(1.5, player.getX() - target.getX(), player.getZ() - target.getZ());
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2));
         }
-        effects(player, 300);
+        effects(player, 120);
+        for (double radius = 2.0; radius <= 7.0; radius += 2.5) {
+            Effects.ring(player.serverLevel(), player.position(), radius);
+        }
         sound(player, SoundEvents.WARDEN_SONIC_BOOM, 0.8F);
     }
 
@@ -105,8 +112,23 @@ public final class Skills {
     }
 
     public static void tick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 5 != 0) return;
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
         CombatState state = player.getData(ShadowAscension.COMBAT);
+        ServerLevel level = player.serverLevel();
+        // Dash afterimage.
+        if (level.getGameTime() < state.trailUntil && state.trailUntil - level.getGameTime() <= 10) {
+            level.sendParticles(Effects.PURPLE, player.getX(), player.getY() + 1.0, player.getZ(),
+                    18, 0.2, 0.6, 0.2, 0);
+        }
+        if (player.tickCount % 5 != 0) return;
+        // Weapon aura.
+        if (player.getMainHandItem().is(ModItems.MONARCH_BLADE.get())) {
+            level.sendParticles(Effects.PURPLE, player.getX(), player.getY() + 0.5, player.getZ(),
+                    6, 0.4, 0.5, 0.4, 0);
+        } else if (player.getMainHandItem().is(ModItems.NIGHT_FANG.get())) {
+            level.sendParticles(Effects.BLUE, player.getX(), player.getY() + 0.5, player.getZ(),
+                    3, 0.4, 0.5, 0.4, 0);
+        }
         state.mana = Math.min(maxMana(player), state.mana + 1.5F);
         sync(player);
     }
@@ -117,6 +139,7 @@ public final class Skills {
         PacketDistributor.sendToPlayer(player, new Network.CombatPayload(
                 (int) state.mana, maxMana(player),
                 left(state, Skill.DASH, now), left(state, Skill.SLASH, now), left(state, Skill.BURST, now),
+                left(state, Skill.ARISE, now),
                 player.getData(ShadowAscension.QUEST)));
     }
 

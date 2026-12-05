@@ -1,6 +1,7 @@
 package com.ascension.shadow.client;
 
 import com.ascension.shadow.HunterData;
+import com.ascension.shadow.ModEntities;
 import com.ascension.shadow.Network;
 import com.ascension.shadow.ShadowAscension;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -12,6 +13,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -24,11 +26,12 @@ public class ShadowAscensionClient {
             "key.shadowascension.status", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K,
             "key.categories.shadowascension");
 
-    /** Same order as the Skill enum: dash, slash, burst. */
+    /** Same order as the Skill enum: dash, slash, burst, arise. */
     public static final KeyMapping[] SKILL_KEYS = {
             skillKey("dash", GLFW.GLFW_KEY_R),
             skillKey("slash", GLFW.GLFW_KEY_G),
-            skillKey("burst", GLFW.GLFW_KEY_V)
+            skillKey("burst", GLFW.GLFW_KEY_V),
+            skillKey("arise", GLFW.GLFW_KEY_Z)
     };
 
     private static KeyMapping skillKey(String name, int key) {
@@ -37,6 +40,8 @@ public class ShadowAscensionClient {
     }
 
     public ShadowAscensionClient(IEventBus modBus) {
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerEntityRenderer(ModEntities.SHADOW_SOLDIER.get(), ShadowSoldierRenderer::new));
         modBus.addListener((RegisterKeyMappingsEvent event) -> {
             for (KeyMapping key : SKILL_KEYS) event.register(key);
         });
@@ -57,7 +62,9 @@ public class ShadowAscensionClient {
                 if (mc.player != null && mc.screen == null) mc.setScreen(new StatusScreen());
             }
         });
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) ->
-                ClientHunter.data = HunterData.DEFAULT);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> {
+            ClientHunter.data = HunterData.DEFAULT;
+            SystemPopup.clear();
+        });
     }
 }

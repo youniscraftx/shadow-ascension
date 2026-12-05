@@ -2,6 +2,8 @@ package com.ascension.shadow;
 
 import com.ascension.shadow.client.ClientHunter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -19,6 +21,8 @@ public final class Network {
                 (payload, context) -> ClientHunter.data = payload.data());
         registrar.playToClient(CombatPayload.TYPE, CombatPayload.CODEC,
                 (payload, context) -> ClientHunter.combat = payload);
+        registrar.playToClient(PopupPayload.TYPE, PopupPayload.CODEC,
+                (payload, context) -> ClientHunter.popup(payload));
         registrar.playToServer(SkillPayload.TYPE, SkillPayload.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             Skill[] skills = Skill.values();
@@ -74,17 +78,34 @@ public final class Network {
         }
     }
 
-    public record CombatPayload(int mana, int maxMana, int dash, int slash, int burst, int quest)
+    public record CombatPayload(int mana, int maxMana, int dash, int slash, int burst, int arise, int quest)
             implements CustomPacketPayload {
         public static final Type<CombatPayload> TYPE = new Type<>(id("combat"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, CombatPayload> CODEC = StreamCodec.composite(
-                ByteBufCodecs.VAR_INT, CombatPayload::mana,
-                ByteBufCodecs.VAR_INT, CombatPayload::maxMana,
-                ByteBufCodecs.VAR_INT, CombatPayload::dash,
-                ByteBufCodecs.VAR_INT, CombatPayload::slash,
-                ByteBufCodecs.VAR_INT, CombatPayload::burst,
-                ByteBufCodecs.VAR_INT, CombatPayload::quest,
-                CombatPayload::new);
+        public static final StreamCodec<RegistryFriendlyByteBuf, CombatPayload> CODEC = StreamCodec.of(
+                (buf, p) -> {
+                    buf.writeVarInt(p.mana());
+                    buf.writeVarInt(p.maxMana());
+                    buf.writeVarInt(p.dash());
+                    buf.writeVarInt(p.slash());
+                    buf.writeVarInt(p.burst());
+                    buf.writeVarInt(p.arise());
+                    buf.writeVarInt(p.quest());
+                },
+                buf -> new CombatPayload(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(),
+                        buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt()));
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record PopupPayload(Component title, Component text) implements CustomPacketPayload {
+        public static final Type<PopupPayload> TYPE = new Type<>(id("popup"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, PopupPayload> CODEC = StreamCodec.composite(
+                ComponentSerialization.STREAM_CODEC, PopupPayload::title,
+                ComponentSerialization.STREAM_CODEC, PopupPayload::text,
+                PopupPayload::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
