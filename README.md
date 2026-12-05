@@ -1,6 +1,6 @@
-# Shadow Ascension (stage 4)
+# Shadow Ascension (2.0)
 Fan-made, hunter-themed leveling mod for Minecraft Java 1.21.1, NeoForge.
-The 1.3.0 additions are not yet compiled.
+The 2.0.0 additions are not yet compiled.
 
 ## Build
 1. Install JDK 21 (for example Eclipse Temurin 21).
@@ -9,7 +9,7 @@ The 1.3.0 additions are not yet compiled.
    - Windows: `.\gradlew.bat build`
    - macOS/Linux: `sh gradlew build`
    The first run downloads a lot and can take 10+ minutes.
-4. The mod is `build/libs/shadowascension-1.3.0.jar`.
+4. The mod is `build/libs/shadowascension-2.0.0.jar`.
 
 ## Play
 1. Install NeoForge for 1.21.1 (21.1.x) from neoforged.net.
