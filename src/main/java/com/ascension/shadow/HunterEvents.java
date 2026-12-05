@@ -3,7 +3,10 @@ package com.ascension.shadow;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -21,6 +24,7 @@ public final class HunterEvents {
         float base = Math.max(1.0F, victim.getMaxHealth() / 2.0F);
         float bonus = 1.0F + Hunters.get(player).intelligence() * 0.02F;
         Hunters.addXp(player, Math.round(base * bonus));
+        Monsters.onKill(player, victim);
     }
 
     /** Sense gives a 0.5% chance per point to deal 1.5x damage. */
@@ -28,6 +32,14 @@ public final class HunterEvents {
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         LivingEntity target = event.getEntity();
         if (target == player) return;
+        if (event.getSource().getDirectEntity() == player) {
+            if (player.getMainHandItem().is(ModItems.NIGHT_FANG.get())) {
+                target.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1));
+            } else if (player.getMainHandItem().is(ModItems.MONARCH_BLADE.get())) {
+                target.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1));
+                player.heal(1.0F);
+            }
+        }
         if (player.getRandom().nextFloat() >= Hunters.get(player).sense() * 0.005F) return;
 
         event.setAmount(event.getAmount() * 1.5F);
@@ -37,6 +49,7 @@ public final class HunterEvents {
 
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         refresh(event.getEntity(), false);
+        event.getEntity().sendSystemMessage(Component.translatable("message.shadowascension.welcome"));
     }
 
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {

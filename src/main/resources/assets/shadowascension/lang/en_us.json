@@ -15,7 +15,20 @@
   "stat.shadowascension.vitality": "Vitality",
   "stat.shadowascension.vitality.desc": "+0.5 health (a quarter heart) per point",
   "stat.shadowascension.intelligence": "Intelligence",
-  "stat.shadowascension.intelligence.desc": "+2% hunter XP per point",
+  "stat.shadowascension.intelligence.desc": "+3 max mana, +2% hunter XP per point",
   "stat.shadowascension.sense": "Sense",
-  "stat.shadowascension.sense.desc": "+0.5% critical chance and a little luck per point"
+  "stat.shadowascension.sense.desc": "+0.5% critical chance and a little luck per point",
+  "key.shadowascension.dash": "Dash",
+  "key.shadowascension.slash": "Slash",
+  "key.shadowascension.burst": "Burst",
+  "message.shadowascension.locked": "Skill unlocks at level %s",
+  "message.shadowascension.no_mana": "Not enough mana",
+  "message.shadowascension.welcome": "[System] Press K for status. R: Dash, G: Slash (Lv.5), V: Burst (Lv.10). Hunt monsters for mana crystals.",
+  "message.shadowascension.quest_done": "[System] Quest complete! +%s XP and 2 mana crystals.",
+  "hud.shadowascension.quest": "Quest: monsters %s/%s",
+  "entity.shadowascension.elite": "Elite %s",
+  "item.shadowascension.mana_crystal": "Mana Crystal",
+  "item.shadowascension.hunter_dagger": "Hunter Dagger",
+  "item.shadowascension.night_fang": "Night Fang",
+  "item.shadowascension.monarch_blade": "Monarch Blade"
 }

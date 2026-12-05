@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CNC",
+    "CFC",
+    "CDC"
+  ],
+  "key": {
+    "C": {
+      "item": "shadowascension:mana_crystal"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "F": {
+      "item": "shadowascension:night_fang"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    }
+  },
+  "result": {
+    "id": "shadowascension:monarch_blade",
+    "count": 1
+  }
+}

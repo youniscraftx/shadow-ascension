@@ -1,5 +1,6 @@
 package com.ascension.shadow;
 
+import com.mojang.serialization.Codec;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -22,7 +23,20 @@ public class ShadowAscension {
                     .copyOnDeath()
                     .build());
 
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<CombatState>> COMBAT =
+            ATTACHMENTS.register("combat", () -> AttachmentType.builder(() -> new CombatState()).build());
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> QUEST =
+            ATTACHMENTS.register("quest", () -> AttachmentType.builder(() -> 0)
+                    .serialize(Codec.INT)
+                    .copyOnDeath()
+                    .build());
+
     public ShadowAscension(IEventBus modBus) {
+        ModItems.ITEMS.register(modBus);
+        modBus.addListener(ModItems::addToTab);
+        NeoForge.EVENT_BUS.addListener(Skills::tick);
+        NeoForge.EVENT_BUS.addListener(Monsters::onJoin);
         ATTACHMENTS.register(modBus);
         modBus.addListener(Network::register);
 
