@@ -1,0 +1,21 @@
+{
+  "key.categories.shadowascension": "Shadow Ascension",
+  "key.shadowascension.status": "Open System window",
+  "screen.shadowascension.status": "[ SYSTEM ]",
+  "screen.shadowascension.points": "Available points: %s",
+  "screen.shadowascension.hint": "Shift-click + to spend 10",
+  "hud.shadowascension.level": "Lv. %s   %s-Rank",
+  "message.shadowascension.level_up": "LEVEL UP",
+  "message.shadowascension.level": "You are now level %s",
+  "message.shadowascension.rank_up": "[System] You have reached %s-Rank.",
+  "stat.shadowascension.strength": "Strength",
+  "stat.shadowascension.strength.desc": "+0.25 attack damage per point",
+  "stat.shadowascension.agility": "Agility",
+  "stat.shadowascension.agility.desc": "+0.4% move speed, +0.6% attack speed per point",
+  "stat.shadowascension.vitality": "Vitality",
+  "stat.shadowascension.vitality.desc": "+0.5 health (a quarter heart) per point",
+  "stat.shadowascension.intelligence": "Intelligence",
+  "stat.shadowascension.intelligence.desc": "+2% hunter XP per point",
+  "stat.shadowascension.sense": "Sense",
+  "stat.shadowascension.sense.desc": "+0.5% critical chance and a little luck per point"
+}
